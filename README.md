@@ -48,3 +48,9 @@ The automated suite uses temporary fixture repositories and covers log parsing, 
 ## License
 
 MIT.
+
+## Live Render Demo
+
+A responsive, synthetic/demo report is available at [https://repo-time-machine.onrender.com](https://repo-time-machine.onrender.com). The hosted view is read-only and preserves the repository's documented local-first boundaries.
+
+<!-- render-live-url:https://repo-time-machine.onrender.com -->

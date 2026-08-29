@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: git.mjs
+ * PURPOSE: Runs bounded read-only Git commands and normalizes repository history for Repository Time Machine.
+ * ============================================================
+ */
+
 import { spawn } from "node:child_process";import { resolve } from "node:path";
 const run=(cwd,args,{allowFailure=false}={})=>new Promise((resolveRun,reject)=>{const child=spawn('git',['-C',cwd,...args],{stdio:['ignore','pipe','pipe']});let stdout='',stderr='';child.stdout.on('data',chunk=>stdout+=chunk);child.stderr.on('data',chunk=>stderr+=chunk);child.on('error',error=>reject(new Error(`Unable to run Git: ${error.message}`)));child.on('close',code=>{if(code!==0&&!allowFailure)return reject(new Error(`Git command failed: git ${args.join(' ')}\n${stderr.trim()}`));resolveRun({stdout,stderr,code})})});
 export async function assertRepository(root){const target=resolve(root);const result=await run(target,['rev-parse','--is-inside-work-tree'],{allowFailure:true});if(result.code!==0||result.stdout.trim()!=='true')throw new Error('The selected folder is not a readable Git working tree. No changes were made.');return target}

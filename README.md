@@ -28,7 +28,7 @@ Install **Node.js 22+**, pnpm, and Git. The report server binds only to `127.0.0
 | Generate synthetic demo | `./run-local.sh demo --out reports/demo` | `run-local.cmd demo --out reports\demo` |
 | Serve local report | `./run-local.sh serve reports/analyze --port=4084` | `run-local.cmd serve reports\analyze --port=4084` |
 
-The demo creates a temporary **synthetic Git repository** beneath `reports/synthetic-repository` with an initial commit, application revision, feature branch, and tag. It does not scan a personal repository. Generated local report files are `repo-time-machine.html` and `repo-time-machine.json`. There is no hosted site URL for this repository.
+The demo creates a temporary **synthetic Git repository** with an initial commit, application revision, feature branch, and tag, in a fresh OS temporary directory cleaned up after report generation. It does not scan a personal repository. Generated local report files are `repo-time-machine.html` and `repo-time-machine.json`. The hosted demo is separate from locally generated reports.
 
 ## Interpretation limits
 
@@ -51,7 +51,7 @@ MIT.
 
 ## Live Render Demo
 
-A responsive, synthetic/demo report is available at [https://repo-time-machine.onrender.com](https://repo-time-machine.onrender.com). The hosted view is read-only and preserves the repository's documented local-first boundaries.
+A responsive, synthetic/demo report is available at [https://repo-time-machine.onrender.com](https://repo-time-machine.onrender.com). The hosted view serves only an in-memory report from a freshly generated synthetic repository; it never reads existing report folders. It preserves the repository's documented local-first boundaries.
 
 <!-- render-live-url:https://repo-time-machine.onrender.com -->
 

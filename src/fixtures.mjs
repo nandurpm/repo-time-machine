@@ -1,13 +1,15 @@
 import { execFile } from "node:child_process";
-import { mkdir,rm,writeFile } from "node:fs/promises";
+import { mkdir,lstat,readdir,writeFile } from "node:fs/promises";
 import { join,resolve } from "node:path";
 
 const git=(cwd,args)=>new Promise((resolveRun,reject)=>execFile('git',['-C',cwd,...args],(error,stdout,stderr)=>error?reject(new Error(stderr||error.message)):resolveRun(stdout)));
 
 export async function createFixtureRepository(root){
   const target=resolve(root);
-  await rm(target,{recursive:true,force:true});
-  await mkdir(target,{recursive:true});
+  // Never delete or overwrite a pre-existing non-empty directory.
+  try { await mkdir(target); } catch (error) { if (error.code !== 'EEXIST') throw error; }
+  const info = await lstat(target);
+  if (!info.isDirectory() || info.isSymbolicLink() || (await readdir(target)).length) throw new Error('Fixture requires an empty, non-symlink directory. No existing files were removed.');
   await git(target,['init','-b','main']);
   await git(target,['config','user.name','Fixture Author']);
   await git(target,['config','user.email','fixture@example.test']);

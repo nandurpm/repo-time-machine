@@ -24,7 +24,7 @@ export function reportHtml(analysis){
   const search=element('search'),author=element('author'),branch=element('branch'),start=element('start'),end=element('end'),zoom=element('zoom');
   const byHash=new Map(data.commits.map(commit=>[commit.hash,commit]));
   const milestones=new Set(data.milestones.map(item=>item.hash));
-  const escapeHtml=value=>{const node=document.createElement('span');node.textContent=String(value??'');return node.innerHTML};
+  const escapeHtml=value=>{const node=document.createElement('span');node.textContent=String(value??'');return node.innerHTML.replace(/"/g,'&quot;').replace(/'/g,'&#39;')};
   Array.from(new Set(data.commits.map(commit=>commit.author))).sort().forEach(name=>author.add(new Option(name,name)));
   data.branches.forEach(item=>branch.add(new Option(item.name,item.name)));
   const contains=(commit,term)=>[commit.subject,commit.author,commit.shortHash,commit.files.map(file=>file.path).join(' ')].join(' ').toLowerCase().includes(term);
